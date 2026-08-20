@@ -1,0 +1,1 @@
+import express from'express';import{config}from'./domain.mjs';const d=config(),a=express();a.get('/health',(_,r)=>r.json({status:'ok',changes:d.changes.length}));const p=Number(process.env.CONFIG_PORT)||20200;a.listen(p,'0.0.0.0',()=>console.log(`Configuration governance service on 0.0.0.0:${p}`));
